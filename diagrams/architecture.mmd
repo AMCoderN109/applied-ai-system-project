@@ -1,0 +1,11 @@
+flowchart LR
+    Input[User Input] --> Guard[Guardrails & Check]
+    Guard -->|Bad Input| HumanFix[Human Fix]
+    Guard -->|Valid| Agent[Agent Planner & Loop]
+    Agent --> PawPal[PawPal Schedule & Tasks]
+    PawPal --> Check[Conflict & Rule Check]
+    Check -->|Conflict| Agent
+    Check -->|Okay| Output[Schedule & Logs]
+    Output --> HumanReview[Human Review]
+    Tests[Reliability Tests] -.->|Tests| Check
+    Tests -.->|Tests| Output
