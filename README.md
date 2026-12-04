@@ -1,153 +1,35 @@
-# PawPal+ (Module 2 Project)
+# PawPal Agentic Scheduler
 
-You are building **PawPal+**, a Streamlit app that helps a pet owner plan care tasks for their pet.
+This project upgrades PawPal into a schedule planner with an agentic workflow that checks tasks, spots time overlaps, and shows clear results. It helps pet owners keep up with pet care without missing tasks or overlooking time clashes.
 
-## Scenario
+## Original Project
 
-A busy pet owner needs help staying consistent with pet care. They want an assistant that can:
+This project comes from **PawPal (`ai110-module2show-pawpal-starter`)** in Modules 1–3. Originally, it let owners add pets and tasks, sort schedules by time, filter tasks by pet and completion status, create next due dates for recurring tasks, and show warnings when task times overlapped.
 
-- Track pet care tasks (walks, feeding, meds, enrichment, grooming, etc.)
-- Consider constraints (time available, priority, owner preferences)
-- Produce a daily plan and explain why it chose that plan
+## Architecture Overview
 
-Your job is to design the system first (UML), then implement the logic in Python, then connect it to the Streamlit UI.
+Check `diagrams/architecture.mmd` for the flow diagram and `diagrams/models.mmd` for the class diagram (`Owner`, `Pet`, `Task`, `Schedule`). Input goes through basic checks, moves into the agentic workflow and scheduling logic, and outputs the schedule, warnings, and logs, with human review and tests checking how it behaves.
 
-## What you will build
 
-Your final app should:
+## Setup
 
-- Let a user enter basic owner + pet info
-- Let a user add/edit tasks (duration + priority at minimum)
-- Generate a daily schedule/plan based on constraints and priorities
-- Display the plan clearly (and ideally explain the reasoning)
-- Include tests for the most important scheduling behaviors
-
-## Getting started
-
-### Setup
+Clone the repository and set up your environment:
 
 ```bash
+git clone https://github.com/AMCoderN109/applied-ai-system-project.git
+cd applied-ai-system-project
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+
+# Launch the Streamlit app:
+streamlit run app.py
+# Or run the terminal demo:
+python main.py
 ```
-
-### Suggested workflow
-
-1. Read the scenario carefully and identify requirements and edge cases.
-2. Draft a UML diagram (classes, attributes, methods, relationships).
-3. Convert UML into Python class stubs (no logic yet).
-4. Implement scheduling logic in small increments.
-5. Add tests to verify key behaviors.
-6. Connect your logic to the Streamlit UI in `app.py`.
-7. Refine UML so it matches what you actually built.
-
-## 🖥️ Sample Output
-
-Paste a sample of your app's CLI or Streamlit output here so a reader can see what a generated plan looks like:
-
-```
-==========================================
-           TODAY'S SCHEDULE
-==========================================
-Owner: Amelia
-
-7:30 AM
-------------------------------------------
-  Task:      Walk Toffee
-  Pet:       Toffee
-  Duration:  30 minutes
-  Priority:  High
-  Frequency: Daily
-
-  Task:      Walk Chuy
-  Pet:       Chuy
-  Duration:  30 minutes
-  Priority:  High
-  Frequency: Daily
-
-
-6:00 PM
-------------------------------------------
-  Task:      Bathe Toffee
-  Pet:       Toffee
-  Duration:  30 minutes
-  Priority:  Medium
-  Frequency: Every two weeks
-
-
-6:30 PM
-------------------------------------------
-  Task:      Bathe Chuy
-  Pet:       Chuy
-  Duration:  30 minutes
-  Priority:  Medium
-  Frequency: Every two weeks
-
-
-7:15 PM
-------------------------------------------
-  Task:      Cut Toffee's nails
-  Pet:       Toffee
-  Duration:  15 minutes
-  Priority:  Low
-  Frequency: Every two weeks
-
-
-7:30 PM
-------------------------------------------
-  Task:      Cut Chuy's nails
-  Pet:       Chuy
-  Duration:  15 minutes
-  Priority:  Low
-  Frequency: Every two weeks
-
-==========================================
-CONFLICT REMINDERS
-==========================================
-- Reminder: Walk Toffee and Walk Chuy overlap.
-```
-
-```
-# e.g.:
-# Daily plan for Biscuit (Golden Retriever):
-#   08:00 — Morning walk (30 min) [priority: high]
-#   09:00 — Feeding (10 min) [priority: high]
-#   ...
-```
-
-## 🧪 Testing PawPal+
-
-```bash
-# Run the full test suite:
-python -m pytest
-
-# The tests cover task completion, recurring tasks, chronological sorting,
-# task filtering, and conflict detection, including duplicate start times.
-
-# Run the full test suite with coverage:
-python -m pytest --cov
-```
-
-Sample test output:
-
-```text
-=========================================================== test session starts ===========================================================
-platform win32 -- Python 3.13.15, pytest-9.1.1, pluggy-1.6.0
-rootdir: C:\Users\Amelia\Desktop\VSCode Projects\ai110-module2show-pawpal-starter
-plugins: anyio-4.11.0
-collected 11 items
-
-tests\tests\test_pawpal.py ...........                                                                                               [100%]
-
-=========================================================== 11 passed in 0.17s ============================================================
-```
-
-**Confidence Level:** ★★★★☆ (4/5)
 
 ## 📐 Smarter Scheduling
 
-> Fill in once you've implemented scheduling logic.
 
 | Feature | Method(s) | Notes |
 |---------|-----------|-------|
@@ -156,91 +38,51 @@ tests\tests\test_pawpal.py ...........                                          
 | Conflict handling | `Schedule.detect_conflicts()` and `Schedule.conflict_warnings()` | Checks whether task times overlap based on each task's start time and duration. It checks tasks for the same pet and different pets, then returns a warning instead of stopping the program. |
 | Recurring tasks | `Task.mark_complete()` and `Task._recurrence_days()` | When a daily, weekly, or biweekly task is completed, it creates a new task for the next due date. |
 
-## Demo Walkthrough
+## Sample Interactions
 
-1. Enter the owner's name (e.g., Amelia), pet name (e.g., Ruby), and species (e.g., mixed breed).
-2. Click "Add Pet" to add the pet to the owner's list.
-3. Enter a task (e.g., Bathtime), duration (e.g., 1 hour), priority (e.g., medium), start time (e.g., 9:00 AM), and frequency (e.g., bi-weekly).
-4. Once you enter a task, select one of your listed pets to place the task into that pet's empty or existing task schedule.
-5. Open the "Build Schedule" section to see all available tasks in chronological order.
-6. Review the conflict warnings for overlapping tasks, if any overlapping tasks are found.
-7. You could also filter the task schedule by pet and completion status.
+1. **Add a pet and task:** Add Toffee, then schedule a 30-minute walk for 07:30 (7:30 AM). The task appears in the schedule in time order.
+2. **Check for an overlap:** Schedule a 30-minute walk for Chuy at 07:30 too. PawPal+ flags that the two walks overlap.
+3. **Complete a recurring task:** When you mark a recurring task complete with `Task.mark_complete()`, PawPal+ marks it done and creates the next occurrence with its next due date. A one-time task is marked complete without creating another occurrence.
+4. **Try invalid input:** Task validation rejects invalid time formats, priorities, and frequencies. The Streamlit form offers valid priority and frequency choices, but it does not catch an invalid time format and show a friendly message.
 
-### Example workflow
-
-A user enters Amelia as the owner's name, Ruby as the pet's name, and mixed breed as the species. After clicking "Add Pet", the user creates a bi-weekly Bathtime task for Ruby with a duration of 1 hour, medium priority, and a 9:00 AM start time. The user then builds the schedule to review the sorted task list and checks for any conflict warnings.
-
-PawPal+ also supports daily, weekly, and bi-weekly recurring tasks. Completing one of these tasks creates the next occurrence with the appropriate due date. One-time tasks are marked complete without creating another task.
-
-### Sample CLI output
-
-Run the command below from the project root:
+To see the sample schedule and its conflict warning in the terminal, run:
 
 ```bash
 python main.py
 ```
 
-Example output:
+## Design Decisions
 
-```text
-==========================================
-           TODAY'S SCHEDULE
-==========================================
-Owner: Amelia
+- **Keep responsibilities clear:** Owners hold pets, pets hold their tasks, and each task points back to its pet. The schedule handles sorting, filtering, and finding overlaps.
+- **Check actual time ranges:** Conflict detection uses both start time and duration, and checks tasks for the same pet as well as different pets. Tasks scheduled back-to-back are not treated as conflicts.
+- **Trade-off:** PawPal+ warns about overlaps rather than choosing which task to move. This keeps the owner in control, though they need to resolve the conflict themselves.
 
-7:30 AM
-------------------------------------------
-  Task:      Walk Toffee
-  Pet:       Toffee
-  Duration:  30 minutes
-  Priority:  High
-  Frequency: Daily
+## Testing Summary
 
-  Task:      Walk Chuy
-  Pet:       Chuy
-  Duration:  30 minutes
-  Priority:  High
-  Frequency: Daily
+- **What worked:** All 11 tests passed. They cover task completion, recurring due dates, chronological sorting, and overlap checks, including duplicate start times and back-to-back tasks.
+- **What didn't:** No failing tests came up. Invalid input in the Streamlit form is not handled with a friendly message yet.
+- **What I would test next:** Try more invalid form inputs, tasks without a start time, and schedules that cross into another day.
 
-6:00 PM
-------------------------------------------
-  Task:      Bathe Toffee
-  Pet:       Toffee
-  Duration:  30 minutes
-  Priority:  Medium
-  Frequency: Every two weeks
+Run the tests from the project root with:
 
-6:30 PM
-------------------------------------------
-  Task:      Bathe Chuy
-  Pet:       Chuy
-  Duration:  30 minutes
-  Priority:  Medium
-  Frequency: Every two weeks
-
-7:15 PM
-------------------------------------------
-  Task:      Cut Toffee's nails
-  Pet:       Toffee
-  Duration:  15 minutes
-  Priority:  Low
-  Frequency: Every two weeks
-
-7:30 PM
-------------------------------------------
-  Task:      Cut Chuy's nails
-  Pet:       Chuy
-  Duration:  15 minutes
-  Priority:  Low
-  Frequency: Every two weeks
-
-==========================================
-INCOMPLETE TASKS FOR TOFFEE
-==========================================
-- 7:30 AM - Walk Toffee
-- 7:15 PM - Cut Toffee's nails
-==========================================
-CONFLICT REMINDERS
-==========================================
-- Warning: Walk Toffee for Toffee and Walk Chuy for Chuy overlap.
+```bash
+python -m pytest
 ```
+
+## Reliability & Evaluation
+
+### Proof It Works
+- Ran `python -m pytest`; all 11 tests passed for task completion, chronological sorting, recurring due dates, and overlap checks, including duplicate start times and back-to-back tasks. Filtering works in the app but is not covered by these tests.
+- Ran `python main.py` and confirmed its sample schedule and overlap warning match the README's description.
+- Checked README feature claims against the code and ran `git diff --check`; no formatting issues were reported.
+
+### Weaknesses & Limits
+- Automated tests do not cover every Streamlit interaction or edge case.
+- Invalid time input in the Streamlit form still does not show a friendly message.
+
+### Summary
+All 11 existing tests passed, supporting the behaviors they cover. Filtering is not yet covered by automated tests, and invalid time input in the Streamlit form still needs friendlier handling.
+
+## Reflection
+
+Building this showed me that AI helps most when I break the work into smaller problems, check the code myself, and test what actually happens. I still need to decide which suggestions fit the project and keep the design simple. My project reflection is in `reflection.md`.
