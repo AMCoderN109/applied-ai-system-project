@@ -40,10 +40,40 @@ python main.py
 
 ## Sample Interactions
 
-1. **Add a pet and task:** Add Toffee, then schedule a 30-minute walk for 07:30 (7:30 AM). The task appears in the schedule in time order.
-2. **Check for an overlap:** Schedule a 30-minute walk for Chuy at 07:30 too. PawPal+ flags that the two walks overlap.
-3. **Complete a recurring task:** When you mark a recurring task complete with `Task.mark_complete()`, PawPal+ marks it done and creates the next occurrence with its next due date. A one-time task is marked complete without creating another occurrence.
-4. **Try invalid input:** Task validation rejects invalid time formats, priorities, and frequencies. The Streamlit form offers valid priority and frequency choices, but it does not catch an invalid time format and show a friendly message.
+### Example Inputs and Outputs (3 Cases)
+
+**Case 1 — Schedule a task**
+
+```text
+Input:  Owner="Amelia", Pet="Toffee", Task="Walk Toffee", Time="07:30", Duration=30, Frequency="daily"
+Output: "Walk Toffee was scheduled for Toffee."
+        Schedule time: 07:30
+        No scheduling conflicts detected.
+```
+
+**Case 2 — Overlapping task across pets**
+
+Add Chuy and schedule the second task after Case 1:
+
+```text
+Input:  Owner="Amelia", Pet="Chuy", Task="Walk Chuy", Time="07:30", Duration=30, Frequency="daily"
+Output: Scheduling conflicts found:
+        - Warning: Walk Toffee for Toffee and Walk Chuy for Chuy overlap.
+```
+
+**Case 3 — Complete a recurring task**
+
+This behavior is available through the Python model method, not a button in the Streamlit app. The task must be assigned to a pet and have a recurring frequency:
+
+```text
+Input:  Mark a daily task complete with Task.mark_complete()
+Output: The current task is marked complete. A new incomplete occurrence is added
+        to the pet's tasks, due one day after the previous due date.
+```
+
+For weekly and biweekly tasks, the next due date is 7 or 14 days later. A one-time task is marked complete without creating another occurrence.
+
+Task validation rejects invalid time formats, priorities, and frequencies. The Streamlit form offers valid priority and frequency choices, but it does not catch an invalid time format and show a friendly message.
 
 To see the sample schedule and its conflict warning in the terminal, run:
 
