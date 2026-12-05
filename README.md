@@ -83,6 +83,109 @@ python -m pytest
 ### Summary
 All 11 existing tests passed, supporting the behaviors they cover. Filtering is not yet covered by automated tests, and invalid time input in the Streamlit form still needs friendlier handling.
 
+## Reproducible Execution Evidence
+
+Run these commands from the repository root. Machine-specific absolute paths are omitted from the test transcript.
+
+### `python main.py`
+
+```text
+==========================================
+           TODAY'S SCHEDULE
+==========================================
+Owner: Amelia
+
+7:30 AM
+------------------------------------------
+  Task:      Walk Toffee
+  Pet:       Toffee
+  Duration:  30 minutes
+  Priority:  High
+  Frequency: Daily
+
+  Task:      Walk Chuy
+  Pet:       Chuy
+  Duration:  30 minutes
+  Priority:  High
+  Frequency: Daily
+
+
+6:00 PM
+------------------------------------------
+  Task:      Bathe Toffee
+  Pet:       Toffee
+  Duration:  30 minutes
+  Priority:  Medium
+  Frequency: Every two weeks
+
+
+6:30 PM
+------------------------------------------
+  Task:      Bathe Chuy
+  Pet:       Chuy
+  Duration:  30 minutes
+  Priority:  Medium
+  Frequency: Every two weeks
+
+
+7:15 PM
+------------------------------------------
+  Task:      Cut Toffee's nails
+  Pet:       Toffee
+  Duration:  15 minutes
+  Priority:  Low
+  Frequency: Every two weeks
+
+
+7:30 PM
+------------------------------------------
+  Task:      Cut Chuy's nails
+  Pet:       Chuy
+  Duration:  15 minutes
+  Priority:  Low
+  Frequency: Every two weeks
+
+==========================================
+INCOMPLETE TASKS FOR TOFFEE
+==========================================
+- 7:30 AM - Walk Toffee
+- 7:15 PM - Cut Toffee's nails
+==========================================
+CONFLICT REMINDERS
+==========================================
+- Warning: Walk Toffee for Toffee and Walk Chuy for Chuy overlap.
+```
+
+### `python -m pytest -v`
+
+```text
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-9.1.1, pluggy-1.6.0
+rootdir: .
+plugins: anyio-4.11.0
+collected 11 items
+
+tests/tests/test_pawpal.py::test_task_completion_changes_status PASSED   [  9%]
+tests/tests/test_pawpal.py::test_adding_task_increases_pet_task_count PASSED [ 18%]
+tests/tests/test_pawpal.py::test_completing_recurring_task_adds_next_occurrence PASSED [ 27%]
+tests/tests/test_pawpal.py::test_recurring_task_intervals_match_frequency PASSED [ 36%]
+tests/tests/test_pawpal.py::test_completing_once_task_does_not_add_another_task PASSED [ 45%]
+tests/tests/test_pawpal.py::test_conflict_warnings_identify_same_pet_overlaps PASSED [ 54%]
+tests/tests/test_pawpal.py::test_conflict_warnings_identify_different_pet_overlaps PASSED [ 63%]
+tests/tests/test_pawpal.py::test_back_to_back_tasks_do_not_create_conflict_warning PASSED [ 72%]
+tests/tests/test_pawpal.py::test_tasks_are_sorted_in_chronological_order PASSED [ 81%]
+tests/tests/test_pawpal.py::test_completing_daily_task_creates_task_for_following_day PASSED [ 90%]
+tests/tests/test_pawpal.py::test_scheduler_flags_tasks_with_duplicate_start_times PASSED [100%]
+
+============================= 11 passed in 0.17s ==============================
+```
+
 ## Reflection
 
 Building this showed me that AI helps most when I break the work into smaller problems, check the code myself, and test what actually happens. I still need to decide which suggestions fit the project and keep the design simple. My project reflection is in `reflection.md`.
+
+
+## Portfolio Summary
+
+- **GitHub Repository:** [PawPal Agentic Scheduler](https://github.com/AMCoderN109/applied-ai-system-project)
+- **What This Says About Me as an AI Engineer:** I use AI as a helpful coding parther to speed up designed, help me with complex codes, and help me figure out weird bugs that occuring when building a program. What this say about me is I'm opened minded when using  AI as an engineering but I still use reason and human judgement when I feel that something feels off or could be better in coding. I'm also know when I'm struggling and I need assisstance and AI is the best tool to help me with that. 
