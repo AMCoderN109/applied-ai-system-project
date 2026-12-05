@@ -8,7 +8,7 @@ This project comes from **PawPal (`ai110-module2show-pawpal-starter`)** in Modul
 
 ## Architecture Overview
 
-Check `diagrams/architecture.mmd` for the flow diagram and `diagrams/models.mmd` for the class diagram (`Owner`, `Pet`, `Task`, `Schedule`). Input goes through basic checks, moves into the agentic workflow and scheduling logic, and outputs the schedule, warnings, and logs, with human review and tests checking how it behaves.
+Check `diagrams/uml_final.mmd` for the class diagram (`Owner`, `Pet`, `Task`, `Schedule`). Input goes through basic checks, moves into the agentic workflow and scheduling logic, and outputs the schedule, warnings, and logs, with human review and tests checking how it behaves.
 
 
 ## Setup
@@ -218,4 +218,4 @@ Building this showed me that AI helps most when I break the work into smaller pr
 ## Portfolio Summary
 
 - **GitHub Repository:** [PawPal Agentic Scheduler](https://github.com/AMCoderN109/applied-ai-system-project)
-- **What This Says About Me as an AI Engineer:** I use AI as a helpful coding parther to speed up designed, help me with complex codes, and help me figure out weird bugs that occuring when building a program. What this say about me is I'm opened minded when using  AI as an engineering but I still use reason and human judgement when I feel that something feels off or could be better in coding. I'm also know when I'm struggling and I need assisstance and AI is the best tool to help me with that. 
+- **What This Says About Me as an AI Engineer:** I use AI as a helpful coding partner to speed up design, help me with complex code, and help me figure out weird bugs that occur when building a program. What this says about me is that I'm open-minded when using AI as an engineer, but I still use reason and human judgment when I feel that something feels off or could be better in coding. I also know when I'm struggling and need assistance, and AI is the best tool to help me with that.
